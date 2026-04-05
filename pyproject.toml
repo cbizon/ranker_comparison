@@ -1,0 +1,30 @@
+[project]
+name = "ranker-compare"
+version = "0.1.0"
+description = "Analysis scripts for comparing ARAGORN_RANKER and ARAX_RANKER outputs."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.9",
+    "pandas>=2.2",
+    "scipy>=1.14",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+]
+
+[project.scripts]
+ranker-compare = "ranker_compare.cli:main"
+ranker-question-scatter-grid = "ranker_compare.question_rank_scatter_grid:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ranker_compare"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
